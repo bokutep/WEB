@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUIZ PERNIAGAAN</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-1: #02111f;
+      --bg-2: #05324a;
+      --primary: #00d4ff;
+      --primary-2: #0ea5e9;
+      --accent: #67e8f9;
+      --success: #34d399;
+      --danger: #fb7185;
+      --warning: #fbbf24;
+      --text: #eaf8ff;
+      --muted: #a7c8d8;
+      --glass: rgba(255, 255, 255, 0.12);
+      --glass-2: rgba(255, 255, 255, 0.08);
+      --stroke: rgba(255, 255, 255, 0.22);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+      --radius: 28px;
+      --pill: 999px;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.32), transparent 32%),
+        radial-gradient(circle at 85% 15%, rgba(103, 232, 249, 0.18), transparent 28%),
+        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.26), transparent 36%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 45%, #011927);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75), transparent 82%);
+    }
+
+    .app {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 34px 18px 48px;
+      animation: pageIn 0.8s ease both;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--stroke);
+      background: linear-gradient(145deg, rgba(255,255,255,0.16), rgba(255,255,255,0.055));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 5vw, 52px);
+      text-align: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(103,232,249,0.55), transparent 68%);
+      filter: blur(2px);
+    }
+
+    .badge {
+      width: fit-content;
+      margin: 0 auto 18px;
+      padding: 9px 16px;
+      border-radius: var(--pill);
+      background: rgba(0, 212, 255, 0.14);
+      border: 1px solid rgba(103,232,249,0.38);
+      color: #dffbff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    h1 {
+      font-family: Poppins, Inter, sans-serif;
+      font-size: clamp(2.2rem, 7vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -2.5px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      text-shadow: 0 12px 36px rgba(0, 212, 255, 0.25);
+    }
+
+    .hero p {
+      max-width: 740px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      line-height: 1.7;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: var(--pill);
+      padding: 14px 22px;
+      font-weight: 800;
+      color: #022333;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 14px 28px rgba(0, 212, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(0, 212, 255, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.09);
+      border: 1px solid var(--stroke);
+      box-shadow: none;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--stroke);
+      background: linear-gradient(145deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(103, 232, 249, 0.52);
+      background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.07));
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      text-align: center;
+    }
+
+    .stat i {
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 2px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title h2 {
+      font-family: Poppins, Inter, sans-serif;
+      font-size: 1.25rem;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: var(--pill);
+      color: var(--accent);
+      background: rgba(0,212,255,0.11);
+      border: 1px solid rgba(103,232,249,0.26);
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .step {
+      aspect-ratio: 1;
+      min-height: 64px;
+      border-radius: 21px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-weight: 900;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step.active {
+      color: #022333;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 14px 28px rgba(0,212,255,0.28);
+      transform: scale(1.04);
+    }
+
+    .step.done {
+      color: var(--success);
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.12);
+    }
+
+    .question-box {
+      min-height: 418px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .category {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.86rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .question {
+      font-family: Poppins, Inter, sans-serif;
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .answer {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.17);
+      background: rgba(255,255,255,0.075);
+      color: var(--text);
+      border-radius: 22px;
+      padding: 15px 16px;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.22s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .answer:hover {
+      transform: translateX(4px);
+      border-color: rgba(103, 232, 249, 0.48);
+      background: rgba(0,212,255,0.12);
+    }
+
+    .answer.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.65);
+    }
+
+    .answer.wrong {
+      background: rgba(251, 113, 133, 0.16);
+      border-color: rgba(251, 113, 133, 0.62);
+    }
+
+    .answer .letter {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .feedback {
+      min-height: 50px;
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      margin: 14px 0 6px;
+      height: 12px;
+      border-radius: var(--pill);
+      background: rgba(255,255,255,0.09);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .progress {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--pill);
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.4s ease;
+    }
+
+    .leader-form {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--pill);
+      padding: 14px 16px;
+      color: var(--text);
+      outline: none;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    input::placeholder {
+      color: rgba(231, 248, 255, 0.54);
+    }
+
+    .leaderboard {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rank {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .rank-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(0,212,255,0.14);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .rank strong {
+      display: block;
+    }
+
+    .rank small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .score-pill {
+      font-weight: 900;
+      color: #022333;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: var(--pill);
+      padding: 8px 11px;
+      white-space: nowrap;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(0, 12, 20, 0.74);
+      z-index: 20;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(100%, 540px);
+      text-align: center;
+      animation: pop 0.35s ease both;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .trophy {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--warning), var(--primary));
+      color: #022333;
+      font-size: 2.4rem;
+      box-shadow: 0 20px 36px rgba(0, 212, 255, 0.25);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 860px) {
+      .panel-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .question-box {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      html, body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        background-attachment: fixed;
+      }
+
+      .app {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 10px;
+      }
+
+      .hero, .card {
+        border-radius: 20px;
+        padding: 14px;
+      }
+
+      .badge {
+        margin-bottom: 10px;
+        padding: 7px 11px;
+        font-size: 0.68rem;
+      }
+
+      h1 {
+        font-size: clamp(1.45rem, 9vw, 2.2rem);
+        letter-spacing: -0.8px;
+        margin-bottom: 10px;
+        line-height: 1;
+      }
+
+      .hero p {
+        font-size: 0.78rem;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+
+      .controls {
+        gap: 8px;
+      }
+
+      .controls .btn {
+        width: 100%;
+      }
+
+      .btn {
+        min-height: 42px;
+        padding: 11px 15px;
+        font-size: 0.82rem;
+      }
+
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .stat {
+        padding: 9px 5px;
+        border-radius: 15px;
+      }
+
+      .stat i {
+        font-size: 0.88rem;
+        margin-bottom: 4px;
+      }
+
+      .stat strong {
+        font-size: 0.95rem;
+      }
+
+      .stat span {
+        font-size: 0.58rem;
+      }
+
+      .panel-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .section-title {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .section-title h2 {
+        font-size: 1rem;
+      }
+
+      .chip {
+        font-size: 0.68rem;
+        padding: 5px 9px;
+      }
+
+      .board {
+        grid-template-columns: repeat(10, 1fr);
+        gap: 4px;
+      }
+
+      .step {
+        min-height: 28px;
+        border-radius: 10px;
+        font-size: 0.68rem;
+      }
+
+      .question {
+        font-size: 1rem;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      .category {
+        font-size: 0.68rem;
+        margin-bottom: 6px;
+      }
+
+      .answer {
+        padding: 10px;
+        border-radius: 16px;
+        font-size: 0.78rem;
+        gap: 8px;
+      }
+
+      .answer .letter {
+        width: 28px;
+        height: 28px;
+        flex-basis: 28px;
+      }
+
+      .feedback {
+        font-size: 0.78rem;
+        line-height: 1.4;
+        margin-top: 8px;
+        min-height: 34px;
+      }
+
+      .progress-wrap {
+        height: 9px;
+        margin: 8px 0;
+      }
+
+      input {
+        padding: 11px 14px;
+        font-size: 0.82rem;
+      }
+
+      .rank {
+        grid-template-columns: 32px 1fr auto;
+        padding: 9px;
+        border-radius: 16px;
+      }
+
+      .rank-num {
+        width: 29px;
+        height: 29px;
+        font-size: 0.78rem;
+      }
+
+      .rank strong, .rank small, .score-pill {
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 520px) and (max-height: 740px) {
+      .badge {
+        display: none;
+      }
+
+      .hero p {
+        display: none;
+      }
+
+      .stats {
+        display: none;
+      }
+
+      .hero {
+        padding: 12px;
+      }
+
+      h1 {
+        margin-bottom: 12px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-compass"></i> Adventure Board Game • Perniagaan</div>
+      <h1>QUIZ PERNIAGAAN</h1>
+      <p>Uji kefahaman anda tentang konsep perniagaan melalui papan digital gamifikasi. Jawab soalan, kumpul markah, naik ranking, dan capai gelaran usahawan muda cemerlang.</p>
+      <div class="controls">
+        <button class="btn" id="startBtn"><i class="fa-solid fa-play"></i> Mula Cabaran</button>
+        <button class="btn secondary" id="resetBtn"><i class="fa-solid fa-rotate-right"></i> Reset Permainan</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><i class="fa-solid fa-star"></i><strong id="scoreText">0</strong><span>Markah</span></div>
+        <div class="stat"><i class="fa-solid fa-route"></i><strong id="levelText">1/10</strong><span>Checkpoint</span></div>
+        <div class="stat"><i class="fa-solid fa-bolt"></i><strong id="streakText">0</strong><span>Streak</span></div>
+        <div class="stat"><i class="fa-solid fa-award"></i><strong id="titleText">Rookie</strong><span>Gelaran</span></div>
+      </div>
+    </section>
+
+    <section class="panel-grid">
+      <div class="card question-box">
+        <div>
+          <div class="section-title">
+            <h2><i class="fa-solid fa-circle-question"></i> Misi Soalan</h2>
+            <span class="chip" id="statusChip">Sedia Bermula</span>
+          </div>
+          <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+          <div class="category" id="categoryText">Klik “Mula Cabaran”</div>
+          <div class="question" id="questionText">Selamat datang ke pengembaraan Quiz Perniagaan. Setiap jawapan betul memberi 10 markah dan streak bonus.</div>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback">Tip: Baca soalan dengan teliti dan pilih jawapan paling tepat.</div>
+        </div>
+        <div class="controls" style="margin-top: 18px; justify-content: space-between;">
+          <button class="btn secondary" id="hintBtn" disabled><i class="fa-solid fa-lightbulb"></i> Hint</button>
+          <button class="btn" id="nextBtn" disabled>Soalan Seterusnya <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="section-title">
+          <h2><i class="fa-solid fa-map-location-dot"></i> Papan Digital</h2>
+          <span class="chip">10 Checkpoint</span>
+        </div>
+        <div class="board" id="board"></div>
+
+        <div style="height: 18px;"></div>
+        <div class="section-title">
+          <h2><i class="fa-solid fa-ranking-star"></i> Leaderboard</h2>
+          <span class="chip">Manual</span>
+        </div>
+        <div class="leader-form">
+          <input id="playerName" type="text" maxlength="18" placeholder="Nama pemain" />
+          <button class="btn secondary" id="saveScoreBtn"><i class="fa-solid fa-floppy-disk"></i> Simpan Markah</button>
+        </div>
+        <div class="leaderboard" id="leaderboard"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal" id="resultModal" role="dialog" aria-modal="true">
+    <div class="card modal-card">
+      <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
+      <h2 id="resultTitle">Tahniah!</h2>
+      <p id="resultDesc" style="color: var(--muted); line-height: 1.65; margin: 14px 0 20px;"></p>
+      <div class="controls">
+        <button class="btn" id="playAgainBtn"><i class="fa-solid fa-gamepad"></i> Main Lagi</button>
+        <button class="btn secondary" id="closeModalBtn"><i class="fa-solid fa-xmark"></i> Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        category: "Tujuan Perniagaan",
+        question: "Apakah tujuan utama sesebuah perniagaan dijalankan?",
+        answers: ["Mendapat keuntungan", "Mengurangkan pelanggan", "Menghapuskan persaingan", "Menutup peluang pekerjaan"],
+        correct: 0,
+        hint: "Fokus kepada hasil kewangan dan kelangsungan operasi.",
+        explain: "Betul. Perniagaan dijalankan untuk memperoleh keuntungan melalui penawaran barang atau perkhidmatan."
+      },
+      {
+        category: "Pemilikan Perniagaan",
+        question: "Antara berikut, yang manakah ciri milikan tunggal?",
+        answers: ["Dimiliki oleh ramai pemegang saham", "Dimiliki oleh seorang pemilik", "Wajib disenaraikan di Bursa Malaysia", "Tidak menanggung risiko"],
+        correct: 1,
+        hint: "Nama bentuk pemilikan ini sudah memberi petunjuk.",
+        explain: "Milikan tunggal dimiliki dan diurus oleh seorang pemilik yang menanggung keuntungan serta risiko perniagaan."
+      },
+      {
+        category: "Trend Perniagaan",
+        question: "E-dagang merujuk kepada aktiviti perniagaan yang dijalankan melalui...",
+        answers: ["Surat khabar sahaja", "Platform digital atau internet", "Kaunter manual sahaja", "Mesyuarat fizikal sahaja"],
+        correct: 1,
+        hint: "Fikirkan Shopee, Lazada, laman web dan aplikasi.",
+        explain: "E-dagang berlaku apabila urus niaga jual beli dilaksanakan melalui platform digital atau internet."
+      },
+      {
+        category: "Fungsi Pengurusan",
+        question: "Fungsi pengurusan yang melibatkan penetapan matlamat dan strategi dikenali sebagai...",
+        answers: ["Perancangan", "Pengawalan", "Pengarahan", "Penyimpanan"],
+        correct: 0,
+        hint: "Ia dilakukan sebelum tindakan utama dilaksanakan.",
+        explain: "Perancangan ialah proses menetapkan objektif, strategi dan langkah untuk mencapai matlamat organisasi."
+      },
+      {
+        category: "Pemasaran",
+        question: "Apakah maksud promosi dalam campuran pemasaran?",
+        answers: ["Menentukan kos pengeluaran", "Menyampaikan maklumat dan menarik pelanggan", "Mengurus stok di gudang", "Membayar gaji pekerja"],
+        correct: 1,
+        hint: "Promosi berkait dengan komunikasi kepada pelanggan.",
+        explain: "Promosi bertujuan memperkenalkan produk, mempengaruhi pelanggan dan meningkatkan jualan."
+      },
+      {
+        category: "Kewangan",
+        question: "Dokumen yang menunjukkan pendapatan dan perbelanjaan perniagaan bagi tempoh tertentu ialah...",
+        answers: ["Penyata pendapatan", "Carta organisasi", "Borang kehadiran", "Senarai pelanggan"],
+        correct: 0,
+        hint: "Dokumen ini membantu melihat untung atau rugi.",
+        explain: "Penyata pendapatan merekod hasil dan belanja untuk menentukan prestasi kewangan perniagaan."
+      },
+      {
+        category: "Sumber Manusia",
+        question: "Apakah peranan utama bahagian sumber manusia?",
+        answers: ["Mengurus pekerja dan pembangunan staf", "Membeli bahan mentah sahaja", "Menentukan reka bentuk produk sahaja", "Mengira cukai pelanggan"],
+        correct: 0,
+        hint: "Bahagian ini berkait dengan pekerja dalam organisasi.",
+        explain: "Sumber manusia mengurus pengambilan pekerja, latihan, kebajikan, prestasi dan hubungan pekerja."
+      },
+      {
+        category: "Persekitaran Perniagaan",
+        question: "Contoh faktor luaran yang boleh mempengaruhi perniagaan ialah...",
+        answers: ["Kemahiran pekerja dalaman", "Budaya kerja syarikat", "Keadaan ekonomi negara", "Susun atur pejabat"],
+        correct: 2,
+        hint: "Faktor ini datang dari luar organisasi.",
+        explain: "Keadaan ekonomi negara seperti inflasi, kadar faedah dan kuasa beli pelanggan boleh mempengaruhi perniagaan."
+      },
+      {
+        category: "Keusahawanan",
+        question: "Usahawan yang berjaya biasanya mempunyai ciri berikut kecuali...",
+        answers: ["Kreatif", "Berani mengambil risiko terkawal", "Mudah berputus asa", "Inovatif"],
+        correct: 2,
+        hint: "Cari ciri yang negatif.",
+        explain: "Mudah berputus asa bukan ciri usahawan berjaya kerana usahawan perlu cekal dan berdaya tahan."
+      },
+      {
+        category: "Etika Perniagaan",
+        question: "Amalan etika dalam perniagaan penting kerana dapat...",
+        answers: ["Meningkatkan kepercayaan pelanggan", "Menipu pesaing", "Mengurangkan kualiti produk", "Mengelakkan semua tanggungjawab"],
+        correct: 0,
+        hint: "Etika berkait dengan kejujuran dan kepercayaan.",
+        explain: "Etika perniagaan membantu membina reputasi, kepercayaan pelanggan dan hubungan jangka panjang."
+      }
+    ];
+
+    const defaultLeaders = [
+      { name: "Aina", score: 90, title: "Strategis" },
+      { name: "Hakim", score: 80, title: "Penganalisis" },
+      { name: "Mira", score: 70, title: "Rookie Pro" }
+    ];
+
+    const state = {
+      current: 0,
+      score: 0,
+      streak: 0,
+      answered: false,
+      started: false,
+      leaders: [...defaultLeaders]
+    };
+
+    const els = {
+      startBtn: document.getElementById("startBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      scoreText: document.getElementById("scoreText"),
+      levelText: document.getElementById("levelText"),
+      streakText: document.getElementById("streakText"),
+      titleText: document.getElementById("titleText"),
+      statusChip: document.getElementById("statusChip"),
+      progressBar: document.getElementById("progressBar"),
+      categoryText: document.getElementById("categoryText"),
+      questionText: document.getElementById("questionText"),
+      answers: document.getElementById("answers"),
+      feedback: document.getElementById("feedback"),
+      hintBtn: document.getElementById("hintBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      board: document.getElementById("board"),
+      playerName: document.getElementById("playerName"),
+      saveScoreBtn: document.getElementById("saveScoreBtn"),
+      leaderboard: document.getElementById("leaderboard"),
+      resultModal: document.getElementById("resultModal"),
+      resultTitle: document.getElementById("resultTitle"),
+      resultDesc: document.getElementById("resultDesc"),
+      playAgainBtn: document.getElementById("playAgainBtn"),
+      closeModalBtn: document.getElementById("closeModalBtn")
+    };
+
+    function getTitle(score) {
+      if (score >= 100) return "CEO Muda";
+      if (score >= 80) return "Strategis";
+      if (score >= 60) return "Penganalisis";
+      if (score >= 40) return "Rookie Pro";
+      return "Rookie";
+    }
+
+    function renderBoard() {
+      els.board.innerHTML = "";
+      questions.forEach((_, index) => {
+        const step = document.createElement("div");
+        step.className = "step";
+        if (state.started && index === state.current) step.classList.add("active");
+        if (state.started && index < state.current) step.classList.add("done");
+        step.innerHTML = index < state.current ? '<i class="fa-solid fa-check"></i>' : String(index + 1);
+        els.board.appendChild(step);
+      });
+    }
+
+    function renderStats() {
+      els.scoreText.textContent = state.score;
+      els.levelText.textContent = `${Math.min(state.current + 1, questions.length)}/${questions.length}`;
+      els.streakText.textContent = state.streak;
+      els.titleText.textContent = getTitle(state.score);
+      els.progressBar.style.width = `${(state.current / questions.length) * 100}%`;
+    }
+
+    function renderQuestion() {
+      if (!state.started) return;
+      const q = questions[state.current];
+      state.answered = false;
+      els.statusChip.textContent = "Misi Aktif";
+      els.categoryText.textContent = q.category;
+      els.questionText.textContent = q.question;
+      els.feedback.textContent = "Pilih satu jawapan untuk bergerak ke checkpoint seterusnya.";
+      els.answers.innerHTML = "";
+      els.nextBtn.disabled = true;
+      els.hintBtn.disabled = false;
+
+      q.answers.forEach((answer, index) => {
+        const btn = document.createElement("button");
+        btn.className = "answer";
+        btn.type = "button";
+        btn.innerHTML = `<span class="letter">${String.fromCharCode(65 + index)}</span><span>${answer}</span>`;
+        btn.addEventListener("click", () => selectAnswer(index, btn));
+        els.answers.appendChild(btn);
+      });
+
+      renderBoard();
+      renderStats();
+    }
+
+    function selectAnswer(index) {
+      if (state.answered || !state.started) return;
+      state.answered = true;
+
+      const q = questions[state.current];
+      const buttons = Array.from(document.querySelectorAll(".answer"));
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) btn.classList.add("correct");
+        if (i === index && i !== q.correct) btn.classList.add("wrong");
+      });
+
+      if (index === q.correct) {
+        state.streak += 1;
+        const bonus = state.streak >= 3 ? 5 : 0;
+        state.score += 10 + bonus;
+        els.feedback.innerHTML = `<strong style="color: var(--success);">Jawapan betul!</strong> ${q.explain} ${bonus ? "Bonus streak +5 markah." : ""}`;
+      } else {
+        state.streak = 0;
+        els.feedback.innerHTML = `<strong style="color: var(--danger);">Jawapan kurang tepat.</strong> ${q.explain}`;
+      }
+
+      els.nextBtn.disabled = false;
+      els.hintBtn.disabled = true;
+      renderStats();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      state.current += 1;
+      if (state.current >= questions.length) {
+        finishGame();
+      } else {
+        renderQuestion();
+      }
+    }
+
+    function startGame() {
+      state.current = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.answered = false;
+      state.started = true;
+      els.startBtn.innerHTML = '<i class="fa-solid fa-play"></i> Permainan Aktif';
+      renderQuestion();
+    }
+
+    function resetGame() {
+      state.current = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.answered = false;
+      state.started = false;
+      els.statusChip.textContent = "Sedia Bermula";
+      els.categoryText.textContent = "Klik “Mula Cabaran”";
+      els.questionText.textContent = "Selamat datang ke pengembaraan Quiz Perniagaan. Setiap jawapan betul memberi 10 markah dan streak bonus.";
+      els.feedback.textContent = "Tip: Baca soalan dengan teliti dan pilih jawapan paling tepat.";
+      els.answers.innerHTML = "";
+      els.nextBtn.disabled = true;
+      els.hintBtn.disabled = true;
+      els.startBtn.innerHTML = '<i class="fa-solid fa-play"></i> Mula Cabaran';
+      els.progressBar.style.width = "0%";
+      renderBoard();
+      renderStats();
+    }
+
+    function finishGame() {
+      state.current = questions.length;
+      els.progressBar.style.width = "100%";
+      els.statusChip.textContent = "Misi Selesai";
+      renderStats();
+      renderBoard();
+      const title = getTitle(state.score);
+      els.resultTitle.textContent = `Tahniah, ${title}!`;
+      els.resultDesc.textContent = `Anda menamatkan cabaran Quiz Perniagaan dengan ${state.score} markah. Masukkan nama dan simpan markah anda dalam leaderboard manual.`;
+      els.resultModal.classList.add("show");
+    }
+
+    function saveScore() {
+      const rawName = els.playerName.value.trim();
+      const name = rawName || "Pemain Baharu";
+      state.leaders.push({ name, score: state.score, title: getTitle(state.score) });
+      state.leaders.sort((a, b) => b.score - a.score);
+      state.leaders = state.leaders.slice(0, 6);
+      els.playerName.value = "";
+      renderLeaderboard();
+    }
+
+    function renderLeaderboard() {
+      els.leaderboard.innerHTML = "";
+      state.leaders.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "rank";
+        row.innerHTML = `
+          <div class="rank-num">${index + 1}</div>
+          <div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.title)}</small></div>
+          <div class="score-pill">${item.score}</div>
+        `;
+        els.leaderboard.appendChild(row);
+      });
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function showHint() {
+      if (!state.started) return;
+      els.feedback.innerHTML = `<strong style="color: var(--warning);">Hint:</strong> ${questions[state.current].hint}`;
+    }
+
+    els.startBtn.addEventListener("click", startGame);
+    els.resetBtn.addEventListener("click", resetGame);
+    els.nextBtn.addEventListener("click", nextQuestion);
+    els.hintBtn.addEventListener("click", showHint);
+    els.saveScoreBtn.addEventListener("click", saveScore);
+    els.playAgainBtn.addEventListener("click", () => {
+      els.resultModal.classList.remove("show");
+      startGame();
+    });
+    els.closeModalBtn.addEventListener("click", () => els.resultModal.classList.remove("show"));
+    els.resultModal.addEventListener("click", (event) => {
+      if (event.target === els.resultModal) els.resultModal.classList.remove("show");
+    });
+
+    renderBoard();
+    renderStats();
+    renderLeaderboard();
+  </script>
+</body>
+</html>
